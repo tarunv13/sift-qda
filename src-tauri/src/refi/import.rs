@@ -31,7 +31,7 @@ pub fn import(conn: &Connection, path: &Path) -> AppResult<ImportSummary> {
     let mut texts = HashMap::new();
     for i in 0..zip.len() {
         let mut entry = zip.by_index(i).map_err(refi_err)?;
-        let name = entry.name().to_ascii_lowercase();
+        let name = entry.name().map_err(refi_err)?.to_ascii_lowercase();
         if !(name.ends_with(".qde") || name.ends_with(".txt")) {
             continue;
         }
